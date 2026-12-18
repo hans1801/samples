@@ -1,0 +1,11 @@
+# Social reference evidence
+
+Use creator-provided links first. If asked to find references, search relevant public YouTube, TikTok and Instagram results and other requested platforms. Obey access limits. The user handles any sign-in. Never bypass restrictions. Keep failed or inaccessible sources in the coverage log.
+
+Default to 60 days ending on the stated collection date. For each candidate use up to 10 immediately preceding eligible organic posts from the same account, platform and format within that window. Exclude the candidate, sponsored placements, duplicates and reposts. Order by publication date, ignoring pin order. Use the same metric, for example publicly visible views, across the sample. Do not replace views with likes, follower count or impressions. If a different baseline is requested, define and label it before ranking.
+
+Record candidate URL, date, views, collection time, metric, format, baseline URLs and counts, sample size and exclusions. Divide candidate views by the arithmetic mean of the comparison counts. Require five or more valid peers, positive mean and a visible candidate count. Otherwise report “unranked” and the reason. Disclose missing counts, rounded values and differing post ages. Mark rounded ratios approximate. Rank within comparable platform and format groups only. For example, 6,000 views against 800, 900, 1,000, 1,100 and 1,200 gives 6×. Four peers leave a candidate unranked.
+
+If evidence is thin, show fewer candidates or a clearly labeled unranked shortlist. Metadata supports a title or description only. Distinguish that from observed first-frame text, the spoken hook and a timed scene breakdown.
+
+Video analysis is separately billable. Explain that short videos generally give more reliable breakdowns. Quote it when possible. If price is unknown, disclose this and obtain authorization for that uncertainty or skip analysis under a fixed cap. With approval, call video_analysis_create with exactly one supported YouTube URL in youtube_url or a confirmed, authorized video_input_id. Poll video_analysis_status to completion. Do not pass TikTok or Instagram URLs as YouTube URLs. If unavailable, inspect permitted playback, captions or transcript, recording the source of each observation. Avoid guessing cuts, speech or pacing.
