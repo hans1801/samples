@@ -56,11 +56,12 @@ Con Higgsfield: una hoja de personaje por protagonista, una imagen del lugar ant
 3. Prompt en inglés, por secciones:
    - **GOAL** — qué escena es, en una frase.
    - **REFERENCES** — qué significa cada color del grey box ("the red box is the hero car…") y qué imagen es cada cosa.
+   - **LIFE / EXTRAS** — el grey box solo lleva lo que importa para la acción; Seedance deja vacío lo que está vacío. Describe aquí la gente, el tráfico, los animales o el ambiente de fondo, y di que las zonas vacías del grey box no son vacías en la película. No los modeles en C++: con el prompt basta.
    - **CONTINUITY** — qué no aparece hasta cierto plano.
    - **TIMED SHOTS** — un renglón por plano con sus segundos y su acción.
    - **VISUAL STYLE** — luz, lente, color; cuadro limpio, sin polvo ni humo tapando la lente.
    - **AUDIO** — el sonido descrito con palabras, sin música si no la quiere.
-   - **EXCLUSIONS** — sin subtítulos, sin texto, sin logos, sin cajas grises.
+   - **EXCLUSIONS** — sin subtítulos, sin texto, sin logos, sin cajas grises. Si hay autos, productos o ropa: "original unbranded designs, no badges" (si no, salen marcas reales).
    - **MAINTAIN CONSISTENCY** — mismos personajes y objetos en todos los planos.
    Di que use el grey box **como guía de cámara, encuadre y cortes**, y que no copie su movimiento rígido cuadro por cuadro.
 4. Muestra grey box y borrador lado a lado (`ffmpeg ... hstack`) y comprueba que cada corte cae donde está en el grey box. Con su OK, haz la versión final con `seedance_2_6` (720p o 1080p), cotizando antes.

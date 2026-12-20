@@ -29,7 +29,7 @@ Con Higgsfield, haz las imágenes de referencia de esta escena: [el auto rojo], 
 ```
 Usa Seedance 2.6 por Higgsfield para hacer la escena en 16:9, [25] segundos, con sonido. El grey box marca los cortes, el encuadre y el tiempo; las imágenes marcan el aspecto.
 Escribe el prompt por secciones: GOAL, REFERENCES (qué es cada color del grey box), CONTINUITY, TIMED SHOTS con segundos, VISUAL STYLE, AUDIO, EXCLUSIONS y MAINTAIN CONSISTENCY.
-Que use el grey box como guía de cámara y cortes, sin copiar su movimiento rígido. Sin subtítulos ni texto en pantalla.
+Que use el grey box como guía de cámara y cortes, sin copiar su movimiento rígido. Lo que está vacío en el grey box se llena con vida: [gente en las veredas, tráfico, autos estacionados]. Autos con diseño original, sin emblemas ni logos. Sin subtítulos ni texto en pantalla.
 Primero un borrador barato con Seedance 2.6 Flash en 720p: cotízalo, espera mi OK y muéstrame el grey box y el borrador lado a lado. Revisa que cada corte caiga donde está en el grey box.
 ```
 
