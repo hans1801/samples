@@ -64,7 +64,7 @@ Probé varias escenas y estos errores costaron créditos. La skill ya los evita,
 | [`skill/greybox-film/`](skill/greybox-film/SKILL.md) | Las instrucciones que sigue tu agente: de tu idea a la tabla de planos, al previz, al prompt y a corregir solo lo que falle. |
 | [`engine/greybox.h`](engine/greybox.h) | El programa que dibuja el previz. Un solo archivo de C++, no necesita nada más. |
 | [`examples/rooftop-chase-prompt.md`](examples/rooftop-chase-prompt.md) | El prompt del video de arriba, para que veas cómo se escribe uno que funciona. |
-| [`films/chase/`](films/chase/film.cpp) | Una escena de ejemplo: un auto escapa de una camioneta y salta un puente levadizo (25 s, 9 planos). |
+| [`films/chase/`](films/chase/film.cpp) | Una escena de prueba que la instalación dibuja para comprobar que todo funciona. |
 | [`PROMPTS.md`](PROMPTS.md) | Los prompts para cada paso, por si prefieres escribirlos tú. |
 | [`INSTALL-PROMPT.md`](INSTALL-PROMPT.md) | El prompt de instalación. |
 | [`AGENTS.md`](AGENTS.md) | Reglas para Codex y otros agentes. |
@@ -95,12 +95,8 @@ c++ -std=c++17 -O2 -I engine films/chase/film.cpp -o build/chase   # compilar (M
 
 En Windows: `mkdir build` y luego `cl /std:c++17 /O2 /EHsc /I engine films\chase\film.cpp /Fe:build\chase.exe`.
 
-Esta es la imagen de revisión del ejemplo, la que el agente mira antes de mostrarte nada:
-
-![Imagen de revisión del ejemplo de la persecución](examples/chase_sheet.png)
-
 ---
 
 ## 🎥 Cómo lo usé con Seedance 2.6
 
-Lo probé con Seedance 2.6 por el [MCP de Higgsfield](https://higgsfield.ai/mcp) (la conexión que deja a tu agente generar videos). En una prueba con Seedance 2.6 Flash a 720p, los 8 cortes de la escena de ejemplo cayeron en el mismo segundo que en el previz: 6 exactos y 2 a uno o dos cuadros. El paso a paso está en la skill, en "Example with Seedance 2.6".
+Lo probé con Seedance 2.6 por el [MCP de Higgsfield](https://higgsfield.ai/mcp) (la conexión que deja a tu agente generar videos). En una prueba con Seedance 2.6 Flash a 720p, los 8 cortes de la escena de prueba cayeron en el mismo segundo que en el previz: 6 exactos y 2 a uno o dos cuadros. El paso a paso está en la skill, en "Example with Seedance 2.6".
