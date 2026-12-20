@@ -1,6 +1,8 @@
-# 🎬 Grey box en C++ para Seedance 2.6
+# 🎬 Previz en C++: dirige tu video con IA antes de generarlo
 
-Planea una escena de cine con código antes de pagar un solo segundo de video. Un motor 3D mínimo en C++ dibuja la escena con formas grises: dónde va la cámara, qué lente usa, dónde está cada cosa y en qué cuadro cae cada corte. Después **Seedance 2.6** usa ese video como guía y hace la escena real.
+Planea una escena de cine con código antes de pagar un solo segundo de video. Un motor 3D mínimo en C++ dibuja la escena con formas simples: dónde va la cámara, qué lente usa, dónde está cada cosa y en qué cuadro cae cada corte. Ese video gris (el **previz**) se lo das a tu modelo de video como guía, y el modelo pone el aspecto real.
+
+Sirve con cualquier modelo de video que acepte **un video de referencia**. El previz es un MP4 normal.
 
 > 📺 **Video en YouTube:** (pronto)
 
@@ -10,7 +12,9 @@ Planea una escena de cine con código antes de pagar un solo segundo de video. U
 
 ## ⚡ Instalación en un solo prompt
 
-Necesitas Claude Code o Codex y el [MCP de Higgsfield](https://higgsfield.ai/mcp) conectado. Copia el prompt de [`INSTALL-PROMPT.md`](INSTALL-PROMPT.md) en tu agente: clona esta carpeta, revisa que tengas compilador de C++ y FFmpeg (te pide permiso antes de instalar nada), instala la skill y renderiza el ejemplo.
+Necesitas Claude Code o Codex. Copia el prompt de [`INSTALL-PROMPT.md`](INSTALL-PROMPT.md) en tu agente: clona esta carpeta, revisa que tengas compilador de C++ y FFmpeg (te pide permiso antes de instalar nada), instala la skill y renderiza el ejemplo.
+
+El previz es gratis e ilimitado: solo pagas el video final en el modelo que elijas.
 
 ---
 
@@ -20,11 +24,11 @@ Necesitas Claude Code o Codex y el [MCP de Higgsfield](https://higgsfield.ai/mcp
 |---|---|
 | [`engine/greybox.h`](engine/greybox.h) | El motor: un solo archivo de C++, sin dependencias. Dibuja cajas, cilindros, esferas y personas con colores planos, mueve cámaras con lentes reales y escribe el MP4 con FFmpeg. |
 | [`films/chase/film.cpp`](films/chase/film.cpp) | Ejemplo de 25 s y 9 planos: un auto rojo escapa de una camioneta negra y salta un puente levadizo. |
-| [`skill/greybox-film/`](skill/greybox-film/SKILL.md) | La skill para tu agente: de la idea a la tabla de planos, al grey box, a Seedance 2.6 y a arreglar solo los planos que fallen. |
+| [`skill/greybox-film/`](skill/greybox-film/SKILL.md) | La skill para tu agente: de la idea a la tabla de planos, al previz, al prompt para tu modelo de video y a arreglar solo los planos que fallen. |
 | [`PROMPTS.md`](PROMPTS.md) | Los prompts del flujo completo, en orden. |
 | [`INSTALL-PROMPT.md`](INSTALL-PROMPT.md) | El prompt de instalación. |
 | [`AGENTS.md`](AGENTS.md) | Instrucciones para Codex y otros agentes. |
-| [`examples/`](examples/) | El grey box del ejemplo ya renderizado y su hoja de contactos. |
+| [`examples/`](examples/) | El previz del ejemplo ya renderizado y su hoja de contactos. |
 
 ---
 
@@ -45,3 +49,9 @@ c++ -std=c++17 -O2 -I engine films/chase/film.cpp -o build/chase   # compilar (M
 En Windows: `mkdir build` y luego `cl /std:c++17 /O2 /EHsc /I engine films\chase\film.cpp /Fe:build\chase.exe`.
 
 El ejemplo completo (600 cuadros en 1080p) se renderiza en unos 30 segundos en un Mac, sin GPU.
+
+---
+
+## 🎥 Ejemplo: cómo lo usé con Seedance 2.6
+
+Lo probé con Seedance 2.6 por el [MCP de Higgsfield](https://higgsfield.ai/mcp). En el borrador con Seedance 2.6 Flash a 720p, los 8 cortes del ejemplo cayeron a menos de un cuadro de donde están en el previz. El paso a paso está en la skill, en "Ejemplo con Seedance 2.6".

@@ -52,7 +52,7 @@ inline double ease(double t, double t0, double t1) {
 }
 
 struct Col { double r, g, b; };
-// Flat colours: give each main object its own one, and say what it means in the Seedance prompt.
+// Flat colours: give each main object its own one, and say what it means in the video-model prompt.
 namespace C {
 const Col sky{0.78, 0.82, 0.88}, ground{0.62, 0.62, 0.60}, road{0.30, 0.30, 0.32},
     white{0.95, 0.95, 0.95}, building{0.80, 0.80, 0.78}, red{0.85, 0.12, 0.10},

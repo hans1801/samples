@@ -1,7 +1,7 @@
 // films/chase/film.cpp — 25-second example: a red car escapes a black SUV through the city
 // and jumps a rising drawbridge. 9 shots, 24 fps, 600 frames.
 //
-// Colours (say this in the Seedance prompt):
+// Colours (say this in the video-model prompt):
 //   red box = the hero car · black box = the SUV chasing it · yellow = delivery truck
 //   steel blue = the drawbridge and its towers · light grey = buildings · dark grey = road
 //   blue = river water · white = lane lines · green = pedestrian on the corner
