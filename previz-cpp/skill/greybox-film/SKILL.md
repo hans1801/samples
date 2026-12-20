@@ -44,6 +44,7 @@ Tested with Seedance 2.6 Flash on the same scene, old and new prompt, each with 
 - **Nothing appears out of nowhere.** Every character is already in frame, or entering it, on frame 0.
 - **Avoid shapes the model can misread.** A bright empty doorway became stairs going up; make it a dark opening and say in the prompt where the stairs go.
 - **The model copies the previz camera.** A fast whip pan gives blurred frames where the action is lost; an over-dramatic reveal gives a confusing ending. Keep camera moves readable around the key action.
+- **Propose wide, action-driven camera moves from the first version**, not a still or timid camera the user has to push. Pick from: a dive or a take-off; a chase glued to the subject; a 180–225° arc around the key moment; passing under or over an element; an ending that pushes in on the result. Wide does not mean shaky: no sway, no camera on a rocking boat, no wobbling subject; moves are smooth but big. The camera never holds still for more than about 1 second. To show two things, move the camera's position; do not whip-pan by only changing the target.
 
 ## Self-review before showing anything (mandatory)
 The user should get a good previz on the first try, not a draft they have to fix. Before you show a shot table or a previz, check it against these questions, fix what fails, and only then show it:
