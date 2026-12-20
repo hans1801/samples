@@ -125,8 +125,8 @@ void scene(Scene& s, double t) {
   suv(s, suvZ(t));
   double tx = truckX(t);
   if (tx > -60 && tx < 60) truck(s, tx);
-  Pose walker; walker.pos = {-8.5 - 1.2 * ease(t, 9.6, 10.3), 0, CROSS_Z - 8}; walker.yaw = deg(90);
-  s.person(walker, C::green);                                  // pedestrian on the corner steps back
+  V3 walker{-8.5 - 1.2 * ease(t, 9.6, 10.3), 0, CROSS_Z - 8};
+  s.capsule(walker, walker + V3(0, 1.8, 0), C::green);        // pedestrian on the corner steps back (a capsule, not a figure)
 }
 
 // ---------- the shots ----------

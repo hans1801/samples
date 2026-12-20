@@ -22,13 +22,13 @@ El previz es gratis e ilimitado: solo pagas el video final en el modelo que elij
 
 | Archivo | Qué es |
 |---|---|
-| [`engine/greybox.h`](engine/greybox.h) | El motor: un solo archivo de C++, sin dependencias. Dibuja cajas, cilindros, esferas y personas con colores planos, mueve cámaras con lentes reales y escribe el MP4 con FFmpeg. |
+| [`engine/greybox.h`](engine/greybox.h) | El motor: un solo archivo de C++, sin dependencias. Dibuja cajas, cilindros, esferas y personas (cápsulas) con colores planos, mueve cámaras con lentes reales y escribe el MP4 con FFmpeg. |
 | [`films/chase/film.cpp`](films/chase/film.cpp) | Ejemplo de 25 s y 9 planos: un auto rojo escapa de una camioneta negra y salta un puente levadizo. |
 | [`skill/greybox-film/`](skill/greybox-film/SKILL.md) | La skill para tu agente: de la idea a la tabla de planos, al previz, al prompt para tu modelo de video y a arreglar solo los planos que fallen. |
 | [`PROMPTS.md`](PROMPTS.md) | Los prompts del flujo completo, en orden. |
 | [`INSTALL-PROMPT.md`](INSTALL-PROMPT.md) | El prompt de instalación. |
 | [`AGENTS.md`](AGENTS.md) | Instrucciones para Codex y otros agentes. |
-| [`examples/`](examples/) | El previz del ejemplo ya renderizado y su hoja de contactos. |
+| [`examples/`](examples/) | El previz del ejemplo ya renderizado, su hoja de contactos y un prompt completo que funcionó ([`rooftop-chase-prompt.md`](examples/rooftop-chase-prompt.md)). |
 
 ---
 
@@ -55,5 +55,7 @@ El ejemplo completo (600 cuadros en 1080p) se renderiza en unos 30 segundos en u
 ## 🎥 Ejemplo: cómo lo usé con Seedance 2.6
 
 Lo probé con Seedance 2.6 por el [MCP de Higgsfield](https://higgsfield.ai/mcp). En el borrador con Seedance 2.6 Flash a 720p, los 8 cortes del ejemplo cayeron a menos de un cuadro de donde están en el previz. El paso a paso está en la skill, en "Example with Seedance 2.6".
+
+**Lo que aprendí probando:** las personas van como **cápsulas**, sin brazos ni piernas. Con muñecos articulados, el modelo copia sus poses rígidas aunque el prompt diga que no. El previz decide cómo se mueve el cuerpo y el prompt decide cómo se ve: por eso el prompt va en 8 bloques (qué es, para qué sirve el previz, personas, lugar, tiempos con su causa, aspecto de cine, qué evitar y continuidad) y nunca dice "copia el previz exactamente". La skill ya trae estas reglas.
 
 La skill, los prompts y el prompt de instalación están en inglés para que la IA los siga mejor; el agente te responde en tu idioma.

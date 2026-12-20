@@ -119,6 +119,14 @@ struct Scene {
   }
   void cylinder(V3 bottomCentre, double r, double h, Col col) { Pose p; p.pos = bottomCentre; cylinder(p, r, h, col); }
   void sphere(V3 c, double r, Col col, int seg = 16) { ellipsoid(c, V3(r, r, r), col, seg); }
+  // A person for the previz you send to a video model: one tilted cylinder from the feet to the top of the head,
+  // no arms or legs. Lean it to run, shorten it to crouch or roll, lay it down to slide, lift it to jump.
+  // Articulated bodies make the model copy their stiff poses; a capsule only says where and when.
+  void capsule(V3 feet, V3 top, Col col, double r = 0.24) {
+    V3 v = top - feet; double L = len(v), hz = std::sqrt(v.x * v.x + v.z * v.z);
+    Pose p; p.pos = feet; p.yaw = std::atan2(v.x, v.z); p.pitch = -std::atan2(hz, v.y);
+    cylinder(p, r, std::max(L, 0.45), col, 16);
+  }
   // Stretched sphere: radii along X, Y, Z. Good for dunes, rocks, bodies, domes (half buried).
   void ellipsoid(V3 c, V3 r, Col col, int seg = 16) {
     for (int i = 0; i < seg / 2; i++)

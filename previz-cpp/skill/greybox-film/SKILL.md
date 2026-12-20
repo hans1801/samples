@@ -25,7 +25,8 @@ From the user's idea, write a table: number, start and end frame, camera positio
 2. Engine API (metres, Y is up):
    - `s.box(Pose, V3 size, Col)` or `s.box(V3 base, V3 size, Col, yaw)` — box with its origin at the centre of its base.
    - `s.cylinder(Pose, radius, height, Col)`, `s.sphere(centre, radius, Col)`, `s.ellipsoid(centre, V3 radii, Col)` (dunes, rocks, domes), `s.ground(x0,z0,x1,z1,y,Col)`.
-   - `s.person(Pose, Col body, height=1.75, stride=0, crouch=0..1, Col head)`: faces +Z at yaw 0; the black band on the face shows where it looks. `stride = 0.4*sin(t*7)` to walk.
+   - `s.capsule(V3 feet, V3 top, Col, radius=0.24)`: **a person in the previz you send to the model.** One tilted cylinder from the feet to the top of the head, no arms or legs. Lean it to run, shorten it to crouch or roll, lay it down to slide, lift both points to jump.
+   - `s.person(Pose, Col body, height=1.75, stride=0, crouch=0..1, Col head)`: an articulated figure, only for planning on your own (see "Previz for generation"). Faces +Z at yaw 0; the black band on the face shows where it looks. `stride = 0.4*sin(t*7)` to walk.
    - Lights and screens: `s.glow = true;` before adding the shape and `s.glow = false;` after it (no shading).
    - Sky and fog: `s.sky = C::orange;` and `s.fog = 300;` (metres; 0 turns it off).
    - Positive `pitch` lifts the front (+Z) of a piece; positive `yaw` turns it towards +X.
@@ -35,6 +36,14 @@ From the user's idea, write a table: number, start and end frame, camera positio
    - `Film film; film.build = scene; film.shots = {{start, end, "note", [&](double t, double u){ return cam(pos, target, lens); }}, ...}; return run(film, argc, argv);`
    - Put the action in functions of time (`hero(t)`, `suvZ(t)`) so every camera sees the same thing.
 3. Keep scale and screen direction across cuts. Keep the subject inside the frame.
+
+## Previz for generation (mandatory when it goes to a video model)
+Tested with Seedance 2.6 Flash on the same scene, old and new prompt, each with articulated figures and with capsules: **articulated figures ruin the motion.** The model copies their stiff poses even when the prompt says the bodies come from the text. No wording replaces this; only the shapes do.
+- **Every person is a capsule** (`s.capsule`), never `s.person`: it keeps the intention (leaning, crouching, jumping, rolling, sliding) and leaves the body to the model.
+- **Only what is touched or moves**, with its real silhouette: the obstacle to vault, the wall to run on, the gap to jump. The set dressing (city, windows, scaffolding, signs) goes in the prompt, not in C++. The set is plain volumes.
+- **Nothing appears out of nowhere.** Every character is already in frame, or entering it, on frame 0.
+- **Avoid shapes the model can misread.** A bright empty doorway became stairs going up; make it a dark opening and say in the prompt where the stairs go.
+- **The model copies the previz camera.** A fast whip pan gives blurred frames where the action is lost; an over-dramatic reveal gives a confusing ending. Keep camera moves readable around the key action.
 
 ## Self-review before showing anything (mandatory)
 The user should get a good previz on the first try, not a draft they have to fix. Before you show a shot table or a previz, check it against these questions, fix what fails, and only then show it:
@@ -63,17 +72,17 @@ With the user's image model: one character sheet per main character, one image o
 ## Step 5 — Generate with the video model
 1. Ask which model the user has (it must accept a reference video) and upload `out/<name>.mp4` the way that model needs.
 2. Cheap draft first: the cheapest or fastest version of the model, low resolution, the previz as the reference video, duration = previz duration, 16:9, with sound if the model has it. Quote and ask for the OK.
-3. Prompt in English, in sections:
-   - **GOAL** — what the scene is, in one sentence.
-   - **REFERENCES** — what each colour in the previz means ("the red box is the hero car…") and which image is which. **Describe what each object looks like** ("a sleek original red sports coupe, low curved body, thin headlights"): if you only say "the red car", the model may copy the box.
-   - **LIFE / EXTRAS** — the previz only holds what matters for the action; the model leaves empty what is empty. Describe the people, traffic, animals or background life here, and say that empty areas of the previz are not empty in the film. Do not model them in C++: the prompt is enough.
-   - **CONTINUITY** — what does not appear until a given shot.
-   - **TIMED SHOTS** — one line per shot with its seconds and its action.
-   - **VISUAL STYLE** — light from real sources (the sun behind the buildings, a lamp), lens, colour; a clean frame, no dust or smoke covering the lens.
-   - **AUDIO** — the sound described in words; no music unless the user wants it.
-   - **EXCLUSIONS** — no subtitles, no text, no logos, no grey boxes. For cars, products or clothes: "original unbranded designs, no badges" (otherwise real brands appear).
-   - **MAINTAIN CONSISTENCY** — same characters and objects in every shot.
-   Say to use the previz **as a guide for camera, framing and cuts**, without copying its stiff motion frame by frame.
+3. Prompt in English, in these blocks and in this order (plan it in the user's language, send it in English). The previz decides how the bodies move; the prompt decides how it looks.
+   1. **What it is and the format:** "Live-action night chase on city rooftops, filmed for a feature film. One continuous 8-second handheld take, no cuts." (or the shots and cuts, if there are several).
+   2. **What @video1 is for**, in three sentences: "@video1 is a rough layout, not the look." · what each shape marks, only what moves ("the red capsule is the courier, the two light-gray capsules are the guards") · "Use @video1 for the camera path, the route and the timing. The bodies and every move come from this text, performed by real stunt actors with natural, fluid motion and real weight."
+   3. **THE PEOPLE** — age, build, hair, clothes and their fabric; real skin, sweat, breath.
+   4. **THE PLACE** — the set dressing in words: materials and their state (rusty, wet, concrete), the light sources, the life around it (people, traffic) and continuity facts ("the stairs behind the door go down").
+   5. **TIMING** — second by second, every action with its cause: "the skylight fills the path, **so** he runs along the wall".
+   6. **LOOK** — in a cinematographer's words: cinema camera, lens in mm, practical lighting only (name the sources), film grain, real motion blur. This works better than "photorealistic".
+   7. **AVOID** — the failures you have seen, by name: "video game look, 3D render look, CGI characters, plastic skin, stiff or robotic movement, mannequins, capsules, people appearing out of nowhere", plus "text, logos, brand names" and, for cars, products or clothes, "original unbranded designs, no badges".
+   8. **Continuity** — "Keep the same people and outfits for the whole take."
+   Add a line for **AUDIO** (the sound in words, no music unless the user wants it) if the model makes sound.
+   **Never write** "exactly", "copy" or "follow the previz" (the model then copies the shapes too), a colour legend for the set dressing, or "the reference video" (write `@video1`). A full example is in `examples/rooftop-chase-prompt.md`.
 4. Show the previz and the draft side by side (`ffmpeg ... hstack`) and check that every cut falls where it is in the previz. With the user's OK, make the final version with the full model, quoting first.
 
 ### Example with Seedance 2.6 (Higgsfield MCP)

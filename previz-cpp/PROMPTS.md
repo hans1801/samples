@@ -13,6 +13,7 @@ Give me the shot list as a table at 24 fps: number, start and end frame, camera 
 
 ```
 Write the scene in films/[name]/film.cpp with the kit's engine. Give every main object its own flat colour and list what each colour means at the top.
+Every person is a capsule (s.capsule), never an articulated figure. Model only what is touched or moves; the set dressing goes in the prompt. Everyone is in frame or entering it from frame 0.
 Set every camera, lens and move from the table. Keep scale and screen direction across cuts. Check with --table that the shots add up to [25] seconds.
 Make the contact sheet with --sheet first and check every row: the subject inside the frame, the camera outside objects, and both sides of every cut. Fix what fails.
 Then render the full film in 1080p and show it to me.
@@ -27,10 +28,10 @@ With [your image model], make the reference images for this scene: [the red car]
 ## 4. Film it with your video model
 
 ```
-Use [your video model] to make the scene in 16:9, [25] seconds, with sound. The previz sets the cuts, the framing and the timing; the images set the look.
-Write the prompt in sections: GOAL, REFERENCES (what each previz colour is), LIFE / EXTRAS, CONTINUITY, TIMED SHOTS with seconds, VISUAL STYLE, AUDIO, EXCLUSIONS and MAINTAIN CONSISTENCY.
-Describe what each object looks like ([a sleek red sports coupe with a low curved body and thin headlights]) so it does not come out as a box. Fill what is empty in the previz with life: [people on the sidewalks, traffic, parked cars]. Original designs, no badges or logos. No subtitles or on-screen text.
-Make a draft first with the cheapest version of the model: quote it, wait for my OK and show me the previz and the draft side by side. Check that every cut falls where it is in the previz.
+Use [your video model] to make the scene in 16:9, [25] seconds. The previz (@video1) sets the camera path, the route and the timing; the bodies and the look come from the text.
+Write the prompt in English in these 8 blocks, in this order: what it is and the format · what @video1 is for ("a rough layout, not the look", what each shape marks, "the bodies and every move come from this text, performed by real actors with natural, fluid motion and real weight") · THE PEOPLE · THE PLACE · TIMING with the cause of each action · LOOK in a cinematographer's words · AVOID with the failures by name · continuity.
+Never write "exactly", "copy" or "follow the previz". Original designs, no text, logos or badges. Use examples/rooftop-chase-prompt.md as the model.
+Make a draft first with the cheapest version of the model: quote it, wait for my OK and show me the previz and the draft side by side.
 ```
 
 ## 5. Fix one shot by changing a number
