@@ -4,7 +4,7 @@ Decide la cámara, el recorrido y el segundo exacto de cada acción **antes de g
 
 ![Previz en C++ a la izquierda, resultado con Seedance 2.6 Flash a la derecha](examples/previz-vs-result.gif)
 
-<sub>Izquierda: el previz (gratis, se renderiza en segundos). Derecha: borrador con Seedance 2.6 Flash a 720p, usando ese previz y el prompt de [`examples/rooftop-chase-prompt.md`](examples/rooftop-chase-prompt.md). Personas generadas con IA.</sub>
+<sub>Izquierda: el previz (gratis, se renderiza en segundos). Derecha: Seedance 2.6 Flash a 720p, usando ese previz y el prompt de [`examples/rooftop-chase-prompt.md`](examples/rooftop-chase-prompt.md). Personas generadas con IA.</sub>
 
 > 📺 **Video en YouTube:** (pronto)
 
