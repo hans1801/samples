@@ -36,6 +36,14 @@ From the user's idea, write a table: number, start and end frame, camera positio
    - Put the action in functions of time (`hero(t)`, `suvZ(t)`) so every camera sees the same thing.
 3. Keep scale and screen direction across cuts. Keep the subject inside the frame.
 
+## Self-review before showing anything (mandatory)
+The user should get a good previz on the first try, not a draft they have to fix. Before you show a shot table or a previz, check it against these questions, fix what fails, and only then show it:
+1. **Motive, obstacle, goal.** Every character wants something, something is in the way, and every move is forced by the place or the story (a chase, a blocked path, the only way out). No decorative stunts: nobody runs in a straight line or jumps onto a railing for no reason.
+2. **Would a prompt alone get this?** If yes (a simple orbit, someone walking), it is not worth a previz. Add what a prompt cannot ask for precisely: choreography between several bodies, cause and effect on an exact second, a fixed order of actions.
+3. **Cause before effect.** The camera shows the cause before the result: the chasers before the escape, the obstacle before the jump.
+4. **Why is this object here in the real world?** Every object belongs to something that would exist in that place, never a loose piece placed only for the action. A wall to run on is the side of a rooftop machine room with a door, a roof and a water tank, not a panel standing in the middle of the roof.
+5. Review your own contact sheet (Step 3) with these questions before the user sees it.
+
 ## Step 3 — Build and review (loop until it looks right)
 Run everything **from the kit folder** (`out/` and `build/` are relative to it).
 ```
