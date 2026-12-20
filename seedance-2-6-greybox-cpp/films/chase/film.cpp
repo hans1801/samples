@@ -61,7 +61,7 @@ double truckX(double t) { return -8 + 10 * (t - 10.1); }  // crosses the road le
 
 // ---------- shapes ----------
 void car(Scene& s, State st, Col col) {
-  Pose p; p.pos = st.pos; p.pitch = -st.pitch;
+  Pose p; p.pos = st.pos; p.pitch = st.pitch;   // positive pitch = nose up
   s.box(p, {1.9, 0.75, 4.4}, col);
   Pose cab = p; cab.pos = p.apply({0, 0.75, -0.3});
   s.box(cab, {1.7, 0.55, 2.2}, col);
@@ -105,7 +105,7 @@ void city(Scene& s) {
 void bridge(Scene& s, double t) {
   double a = leafAngle(t);
   auto leaf = [&](double hz, double dir) {
-    Pose p; p.pos = {0, -0.6, hz}; p.pitch = dir > 0 ? -a : a;
+    Pose p; p.pos = {0, -0.6, hz}; p.pitch = dir > 0 ? a : -a;  // the free ends rise
     // a box whose back edge sits on the hinge: shift it half a leaf along its own length
     Pose q = p; q.pos = p.apply({0, 0, dir * LEAF / 2});
     s.box(q, {12, 0.6, LEAF}, C::steel);

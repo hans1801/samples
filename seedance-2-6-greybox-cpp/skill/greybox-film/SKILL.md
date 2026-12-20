@@ -19,10 +19,14 @@ Carpeta del kit: la que contiene `engine/greybox.h` (normalmente `samples/seedan
 Con la idea del usuario, escribe una tabla: nº, cuadro inicial y final, posición de cámara, lente (mm), movimiento y acción. Entre 6 y 11 planos. Suma los segundos. **Espera su OK antes de programar.**
 
 ## Paso 2 — La película en C++
-1. Copia `films/chase/` a `films/<nombre>/` y reescribe `film.cpp`. Mira `films/chase/film.cpp` como ejemplo completo.
+1. Copia `films/chase/` a `films/<nombre>/` y reescribe `film.cpp`, con `film.name = "<nombre>";` (si no, todo sale como `out/film.mp4`). Mira `films/chase/film.cpp` como ejemplo completo.
 2. API del motor (todo en metros, Y hacia arriba):
    - `s.box(Pose, V3 tamaño, Col)` o `s.box(V3 base, V3 tamaño, Col, yaw)` — caja con origen en el centro de su base.
-   - `s.cylinder(...)`, `s.sphere(centro, radio, Col)`, `s.person(Pose, Col)` (persona de 1,75 m), `s.ground(x0,z0,x1,z1,y,Col)`.
+   - `s.cylinder(...)`, `s.sphere(centro, radio, Col)`, `s.ellipsoid(centro, V3 radios, Col)` (dunas, rocas, cúpulas), `s.ground(x0,z0,x1,z1,y,Col)`.
+   - `s.person(Pose, Col cuerpo, altura=1.75, paso=0, agachado=0..1, Col cabeza)`: mira hacia +Z con yaw 0; la franja negra de la cara marca hacia dónde mira. `paso = 0.4*sin(t*7)` para caminar.
+   - Luces y pantallas: `s.glow = true;` antes de añadir la forma y `s.glow = false;` después (sin sombreado).
+   - Cielo y niebla: `s.sky = C::orange;` y `s.fog = 300;` (metros; 0 la apaga).
+   - `pitch` positivo levanta el frente (+Z) de una pieza; `yaw` positivo gira hacia +X.
    - `Pose{pos, yaw, pitch, roll}` y `pose.apply(punto)` para colgar piezas de un objeto.
    - `ease(t, t0, t1)` rampa suave 0→1; `lerp(a, b, u)`; `deg(grados)`.
    - Colores planos en `C::` (red, black, yellow, blue, green, orange, purple, steel, water, building, road…). **Cada objeto principal con su color**, y anótalo en un comentario arriba del archivo.
@@ -31,7 +35,9 @@ Con la idea del usuario, escribe una tabla: nº, cuadro inicial y final, posici�
 3. Mantén escala y dirección de pantalla entre cortes. Sujeto siempre dentro del cuadro.
 
 ## Paso 3 — Compilar y revisar (bucle hasta que se vea bien)
+Ejecuta todo **desde la carpeta del kit** (`out/` y `build/` son relativas a ella).
 ```
+mkdir -p build                    # la primera vez (Windows: mkdir build)
 c++ -std=c++17 -O2 -I engine films/<nombre>/film.cpp -o build/<nombre>      # Mac / Linux
 cl /std:c++17 /O2 /EHsc /I engine films\<nombre>\film.cpp /Fe:build\<nombre>.exe   # Windows (MSVC)
 ./build/<nombre> --table          # tabla de planos y suma de segundos

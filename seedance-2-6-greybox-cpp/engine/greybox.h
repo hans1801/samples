@@ -62,7 +62,7 @@ const Col sky{0.78, 0.82, 0.88}, ground{0.62, 0.62, 0.60}, road{0.30, 0.30, 0.32
 }
 
 // ---------- scene ----------
-struct Tri { V3 a, b, c; Col col; };
+struct Tri { V3 a, b, c; Col col; bool glow = false; };  // glow = no shading (lights, screens, fire)
 
 // Placement of a shape: position, yaw (turn left/right), pitch (nose up/down), roll.
 struct Pose {
@@ -84,10 +84,11 @@ struct Scene {
   std::vector<Tri> tris;
   Col sky = C::sky;
   double fog = 450;  // metres until things fade halfway into the sky colour (0 = off)
+  bool glow = false;  // set true before adding shapes that should glow, then back to false
 
   void quad(V3 a, V3 b, V3 c, V3 d, Col col) {
-    tris.push_back({a, b, c, col});
-    tris.push_back({a, c, d, col});
+    tris.push_back({a, b, c, col, glow});
+    tris.push_back({a, c, d, col, glow});
   }
   // Box: size (w along X, h along Y, d along Z), local origin at bottom centre.
   void box(Pose p, V3 size, Col col) {
@@ -112,33 +113,48 @@ struct Scene {
       V3 b0 = p.apply({r * std::cos(a0), 0, r * std::sin(a0)}), b1 = p.apply({r * std::cos(a1), 0, r * std::sin(a1)});
       V3 t0 = p.apply({r * std::cos(a0), h, r * std::sin(a0)}), t1 = p.apply({r * std::cos(a1), h, r * std::sin(a1)});
       quad(b0, b1, t1, t0, col);
-      tris.push_back({p.apply({0, h, 0}), t0, t1, col});
-      tris.push_back({p.apply({0, 0, 0}), b1, b0, col});
+      tris.push_back({p.apply({0, h, 0}), t0, t1, col, glow});
+      tris.push_back({p.apply({0, 0, 0}), b1, b0, col, glow});
     }
   }
   void cylinder(V3 bottomCentre, double r, double h, Col col) { Pose p; p.pos = bottomCentre; cylinder(p, r, h, col); }
-  void sphere(V3 c, double r, Col col, int seg = 16) {
+  void sphere(V3 c, double r, Col col, int seg = 16) { ellipsoid(c, V3(r, r, r), col, seg); }
+  // Stretched sphere: radii along X, Y, Z. Good for dunes, rocks, bodies, domes (half buried).
+  void ellipsoid(V3 c, V3 r, Col col, int seg = 16) {
     for (int i = 0; i < seg / 2; i++)
       for (int j = 0; j < seg; j++) {
         auto P = [&](int a, int b) {
           double th = PI * a / (seg / 2), ph = 2 * PI * b / seg;
-          return c + V3(r * std::sin(th) * std::cos(ph), r * std::cos(th), r * std::sin(th) * std::sin(ph));
+          return c + V3(r.x * std::sin(th) * std::cos(ph), r.y * std::cos(th), r.z * std::sin(th) * std::sin(ph));
         };
         quad(P(i, j), P(i, j + 1), P(i + 1, j + 1), P(i + 1, j), col);
       }
   }
-  // A simple standing person (about 1.75 m): legs, body, arms, head. Faces +Z when yaw = 0.
-  void person(Pose p, Col body, double height = 1.75, double stride = 0) {
-    double s = height / 1.75;
-    Pose leg = p; leg.pos = p.apply({-0.11 * s, 0.85 * s, 0}); leg.pitch = p.pitch + stride;
-    box(Pose{leg.pos, p.yaw, leg.pitch + PI, 0}, V3(0.16, 0.85, 0.18) * s, body);
-    leg.pos = p.apply({0.11 * s, 0.85 * s, 0});
-    box(Pose{leg.pos, p.yaw, p.pitch - stride + PI, 0}, V3(0.16, 0.85, 0.18) * s, body);
-    Pose torso = p; torso.pos = p.apply({0, 0.85 * s, 0});
-    box(torso, V3(0.44, 0.62, 0.24) * s, body);
-    box(Pose{p.apply({-0.29 * s, 1.45 * s, 0}), p.yaw, p.pitch - stride + PI, 0}, V3(0.11, 0.6, 0.12) * s, body);
-    box(Pose{p.apply({0.29 * s, 1.45 * s, 0}), p.yaw, p.pitch + stride + PI, 0}, V3(0.11, 0.6, 0.12) * s, body);
-    sphere(p.apply({0, 1.6 * s, 0}), 0.13 * s, C::skin, 10);
+  // A simple person (about 1.75 m) facing +Z when yaw = 0. Origin = between the feet.
+  //   stride: swing legs/arms for walking (radians, e.g. 0.4*sin(t*7))
+  //   crouch: 0 = standing, 1 = deep crouch (knees bend forward, hips drop)
+  //   head:   colour of the head (a helmet, hair…); a dark visor marks where the face looks
+  void person(Pose p, Col body, double height = 1.75, double stride = 0, double crouch = 0, Col head = C::skin) {
+    double s = height / 1.75, c = clamp01(crouch);
+    const double shin = 0.42, thigh = 0.43;
+    double hipY = (shin + thigh) * (1 - 0.42 * c);
+    double th = std::acos(std::max(-1.0, std::min(1.0, (hipY - shin) / thigh)));  // thigh tilt
+    double kz = thigh * std::sin(th);
+    for (int side = -1; side <= 1; side += 2) {
+      double sw = side * stride * (1 - c);
+      Pose hip{p.apply(V3(side * 0.11, hipY, 0) * s), p.yaw, p.pitch + sw, p.roll};
+      Pose knee{hip.apply(V3(0, -thigh * std::cos(th), kz) * s), p.yaw, p.pitch + sw, p.roll};
+      box(Pose{knee.pos, p.yaw, p.pitch + sw + th, p.roll}, V3(0.16, thigh, 0.18) * s, body);  // thigh up to hip
+      box(Pose{knee.pos, p.yaw, p.pitch + sw + PI, p.roll}, V3(0.15, shin, 0.17) * s, body);         // shin down to foot
+    }
+    Pose torso{p.apply(V3(0, hipY, 0) * s), p.yaw, p.pitch - 0.35 * c, p.roll};  // leans forward when crouching
+    box(torso, V3(0.44, 0.62, 0.26) * s, body);
+    for (int side = -1; side <= 1; side += 2)
+      box(Pose{torso.apply(V3(side * 0.30, 0.60, 0) * s), p.yaw, torso.pitch - side * stride * (1 - c) + PI, p.roll + side * 0.08},
+          V3(0.13, 0.62, 0.14) * s, body);
+    V3 hc = torso.apply(V3(0, 0.76, 0) * s);
+    sphere(hc, 0.14 * s, head, 12);
+    box(Pose{torso.apply(V3(0, 0.74, 0.11) * s), p.yaw, torso.pitch, p.roll}, V3(0.18, 0.07, 0.06) * s, C::black);  // visor / eyes
   }
   // Flat ground rectangle at height y.
   void ground(double x0, double z0, double x1, double z1, double y, Col col) {
@@ -196,7 +212,7 @@ inline void render(const Scene& sc, const Camera& cm, Image& img) {
     V3 n = norm(cross(t.b - t.a, t.c - t.a));
     V3 centre = (t.a + t.b + t.c) * (1.0 / 3);
     if (dot(n, cm.pos - centre) < 0) n = n * -1;  // face the camera: no winding rules needed
-    double shade = 0.42 + 0.58 * std::max(0.0, dot(n, light));
+    double shade = t.glow ? 1.0 : 0.42 + 0.58 * std::max(0.0, dot(n, light));
     double dist = len(centre - cm.pos);
     double fogk = sc.fog > 0 ? 1 - std::pow(0.5, dist / sc.fog) : 0;
     Col c{lerp(t.col.r * shade, sc.sky.r, fogk), lerp(t.col.g * shade, sc.sky.g, fogk), lerp(t.col.b * shade, sc.sky.b, fogk)};
@@ -366,7 +382,7 @@ inline int run(Film& film, int argc, char** argv) {
 #ifdef _WIN32
       "if not exist out mkdir out"
 #else
-      "mkdir -p out"
+      "mkdir -p out build"
 #endif
   );
   if (sheet) {
@@ -388,6 +404,7 @@ inline int run(Film& film, int argc, char** argv) {
   }
   if (out.empty()) out = "out/" + film.name + (preview ? "_preview" : "") + ".mp4";
   std::printf("Rendering %s: frames %d-%d at %dx%d -> %s\n", film.name.c_str(), f0, f1 - 1, W, H, out.c_str());
+  std::fflush(stdout);
   return writeVideo(film, f0, f1, W, H, out) ? 0 : 1;
 }
 

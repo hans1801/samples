@@ -30,7 +30,10 @@ Necesitas Claude Code o Codex y el [MCP de Higgsfield](https://higgsfield.ai/mcp
 
 ## 🛠 Comandos del motor
 
+Todo se ejecuta desde esta carpeta.
+
 ```bash
+mkdir -p build                 # la primera vez
 c++ -std=c++17 -O2 -I engine films/chase/film.cpp -o build/chase   # compilar (Mac / Linux)
 ./build/chase --table          # tabla de planos y suma de segundos
 ./build/chase --sheet          # hoja de contactos: inicio, medio y fin de cada plano
@@ -39,6 +42,6 @@ c++ -std=c++17 -O2 -I engine films/chase/film.cpp -o build/chase   # compilar (M
 ./build/chase                  # película completa: 1080p, 24 fps, sin sonido, cortes secos
 ```
 
-En Windows: `cl /std:c++17 /O2 /EHsc /I engine films\chase\film.cpp /Fe:build\chase.exe`.
+En Windows: `mkdir build` y luego `cl /std:c++17 /O2 /EHsc /I engine films\chase\film.cpp /Fe:build\chase.exe`.
 
 El ejemplo completo (600 cuadros en 1080p) se renderiza en unos 30 segundos en un Mac, sin GPU.
