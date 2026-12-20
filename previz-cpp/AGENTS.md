@@ -1,5 +1,5 @@
-# Instrucciones para agentes (Codex, Claude, Gemini…)
+# Instructions for agents (Codex, Claude, Gemini…)
 
-Esta carpeta es un kit para planear escenas como previz en C++ (formas simples, cámaras y cortes exactos) y usarlas como video de referencia en cualquier modelo de video que lo acepte.
-Lee y sigue `skill/greybox-film/SKILL.md`. El motor es `engine/greybox.h` (un solo archivo, sin dependencias, solo FFmpeg).
-Ejemplo completo: `films/chase/film.cpp`. Nunca gastes créditos de ningún servicio sin cotizar y sin el OK del usuario.
+This folder is a kit to plan film scenes as a C++ previz (simple shapes, exact cameras and frame-accurate cuts) and use it as the reference video for any video model that accepts one.
+Read and follow `skill/greybox-film/SKILL.md`. The engine is `engine/greybox.h` (one file, no dependencies, only FFmpeg).
+Full example: `films/chase/film.cpp`. Never spend credits on any service without a quote and the user's OK. Talk to the user in their own language.

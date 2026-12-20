@@ -54,4 +54,6 @@ El ejemplo completo (600 cuadros en 1080p) se renderiza en unos 30 segundos en u
 
 ## 🎥 Ejemplo: cómo lo usé con Seedance 2.6
 
-Lo probé con Seedance 2.6 por el [MCP de Higgsfield](https://higgsfield.ai/mcp). En el borrador con Seedance 2.6 Flash a 720p, los 8 cortes del ejemplo cayeron a menos de un cuadro de donde están en el previz. El paso a paso está en la skill, en "Ejemplo con Seedance 2.6".
+Lo probé con Seedance 2.6 por el [MCP de Higgsfield](https://higgsfield.ai/mcp). En el borrador con Seedance 2.6 Flash a 720p, los 8 cortes del ejemplo cayeron a menos de un cuadro de donde están en el previz. El paso a paso está en la skill, en "Example with Seedance 2.6".
+
+La skill, los prompts y el prompt de instalación están en inglés para que la IA los siga mejor; el agente te responde en tu idioma.

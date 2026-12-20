@@ -1,20 +1,20 @@
-# Prompt de instalación (cópialo tal cual en Claude Code o Codex)
+# Install prompt (paste it as is into Claude Code or Codex)
 
 ```
-Instala el kit "previz en C++":
+Install the "C++ previz" kit. Talk to me in my language.
 
-1. Clona https://github.com/hans1801/samples en mi carpeta de proyectos y entra a samples/previz-cpp.
-2. Revisa si tengo un compilador de C++17 y FFmpeg. Si falta algo, dime qué falta y pídeme permiso antes de instalarlo
-   (Mac: xcode-select --install y brew install ffmpeg · Windows: Visual Studio Build Tools y winget install ffmpeg · Linux: build-essential y ffmpeg).
-3. Instala la skill skill/greybox-film: en Claude Code cópiala a ~/.claude/skills/greybox-film. En Codex basta con el AGENTS.md de la carpeta.
-4. Desde la carpeta del kit, crea build/ y compila el ejemplo films/chase/film.cpp en build/chase, imprime la tabla de planos con --table, genera la hoja de contactos con --sheet
-   y renderiza la película completa. Muéstrame la hoja y dime cuánto tardó.
-5. Dime qué modelos de video tengo conectados que acepten un video de referencia. No generes nada todavía.
+1. Clone https://github.com/hans1801/samples into my projects folder and go to samples/previz-cpp.
+2. Check whether I have a C++17 compiler and FFmpeg. If something is missing, tell me what and ask before installing it
+   (Mac: xcode-select --install and brew install ffmpeg · Windows: Visual Studio Build Tools and winget install ffmpeg · Linux: build-essential and ffmpeg).
+3. Install the skill skill/greybox-film: in Claude Code copy it to ~/.claude/skills/greybox-film. In Codex the AGENTS.md in the folder is enough.
+4. From the kit folder, create build/, compile the example films/chase/film.cpp into build/chase, print the shot table with --table, make the contact sheet with --sheet
+   and render the full film. Show me the sheet and tell me how long it took.
+5. Tell me which video models I have connected that accept a reference video. Do not generate anything yet.
 ```
 
-Después de instalarlo, pide una escena con la skill, por ejemplo:
+After installing, ask for a scene with the skill, for example:
 
 ```
-Usa la skill greybox-film. Quiero una escena de [20] segundos: [una idea en una línea].
-Primero dame la tabla de planos y espera mi OK.
+Use the greybox-film skill. I want a [20]-second scene: [a one-line idea].
+Give me the shot table first and wait for my OK.
 ```
