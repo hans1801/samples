@@ -1,0 +1,13 @@
+{
+  "name": "kit",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "probar": "node probar.mjs" },
+  "dependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6",
+    "three": "^0.188.0"
+  }
+}
