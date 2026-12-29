@@ -16,10 +16,15 @@ Las 2 skills y las palabras clave que usé en el video para dirigir las peleas d
 
 La misma pelea, con dos prompts distintos. A la derecha usé las dos skills y palabras clave como estas:
 
-| Travelling frontal | Ojo de pez | Mundo a lápiz |
-|:---:|:---:|:---:|
-| <img src="imagenes/travelling-frontal.gif" width="270" alt="Travelling frontal"> | <img src="imagenes/ojo-de-pez.gif" width="270" alt="Ojo de pez"> | <img src="imagenes/mundo-a-lapiz.gif" width="270" alt="Mundo a lápiz"> |
-| La cámara retrocede y corres con el personaje | Los bordes se curvan y el rival se te viene encima | Todo pasa a boceto, menos tu personaje |
+<p>
+<img src="imagenes/travelling-frontal.gif" width="32%" alt="Travelling frontal">
+<img src="imagenes/ojo-de-pez.gif" width="32%" alt="Ojo de pez">
+<img src="imagenes/mundo-a-lapiz.gif" width="32%" alt="Mundo a lápiz">
+</p>
+
+- **Travelling frontal:** la cámara retrocede y corres con el personaje.
+- **Ojo de pez:** los bordes se curvan y el rival se te viene encima.
+- **Mundo a lápiz:** todo pasa a boceto, menos tu personaje.
 
 👉 [Ver todas las palabras clave con su ejemplo](palabras-clave.md)
 
